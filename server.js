@@ -1,9 +1,12 @@
 const express = require('express');
-const router = express.Router();
 const app = express();
 
+const Routes = require('./routes/routes');
 
+app.use(express.json());
 
-app.listen(3000,()=>{
-    console.log("Server running ...")
-})
+app.use('/api', Routes);  // Line 6
+
+app.listen(3000, () => {
+    console.log("Server running");
+});
